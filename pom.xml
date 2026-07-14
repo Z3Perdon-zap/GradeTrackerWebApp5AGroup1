@@ -54,7 +54,7 @@ https://maven.apache.org/xsd/maven-4.0.0.xsd">
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-validation</artifactId>
         </dependency>
-        <!-- Auto-restart on file save (dev only; excluded from production JAR) -->
+       <!-- aAuto-restart on file save (dev only; excluded from production JAR) -->
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-devtools</artifactId>
