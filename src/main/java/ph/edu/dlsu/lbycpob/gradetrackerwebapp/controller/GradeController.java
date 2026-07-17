@@ -90,4 +90,86 @@ public class GradeController {
         redirectAttrs.addFlashAttribute("successMessage",
                 "Student \"" + student.getName() + "\" added successfully.");
         return "redirect:/students/enter";
+
     }
+
+    @PostMapping("/students/clear")
+    public String clearStudents(RedirectAttributes redirectAttrs) {
+        repo.clear();
+        redirectAttrs.addFlashAttribute("successMessage", "All student data cleared.");
+        return "redirect:/";
+    }
+
+    @GetMapping("/report")
+    public String viewReport(Model model) {
+        List<Student> students = repo.getAllStudents();
+        model.addAttribute("students", students);
+        model.addAttribute("hasData", !students.isEmpty());
+
+        return "report";
+    }
+
+    @GetMapping("/stats")
+    public String viewStats(Model model) {
+        List<Student> students = repo.getAllStudents();
+
+        if (students.isEmpty()) {
+            model.addAttribute("hasData", false);
+            return "stats";
+        }
+
+        double highest      = students.getFirst().getRawGrade();
+        double lowest       = students.getFirst().getRawGrade();
+        double sum          = students.getFirst().getRawGrade();
+        int    highestIndex = 0;
+        int    lowestIndex  = 0;
+
+        for (int i = 1; i < students.size(); i++) {
+            double g = students.get(i).getRawGrade();
+            sum += g;
+            if (g > highest) { highest = g; highestIndex = i; }
+            if (g < lowest)  { lowest = g;  lowestIndex = i; }
+        }
+
+        double classMean = sum / students.size();
+
+        ClassStatsResult stats = new ClassStatsResult();
+        stats.setTotalStudents(students.size());
+        stats.setHighestName(students.get(highestIndex).getName());
+        stats.setHighestGrade(highest);
+        stats.setHighestRank(GradeCalculator.assignLetterRank(highest));
+        stats.setLowestName(students.get(lowestIndex).getName());
+        stats.setLowestGrade(lowest);
+        stats.setLowestRank(GradeCalculator.assignLetterRank(lowest));
+        stats.setClassMean(classMean);
+        stats.setMeanRank(GradeCalculator.assignLetterRank(classMean));
+
+        model.addAttribute("stats",   stats);
+        model.addAttribute("hasData", true);
+        return "stats";
+    }
+
+    @GetMapping("/verify")
+    public String showVerifyForm(Model model) {
+        if (!model.containsAttribute("verifyForm")) {
+            model.addAttribute("verifyForm", new IDVerifyFormDTO());
+        }
+        return "verify-id";
+    }
+
+    @PostMapping("/verify")
+    public String verifyId(@Valid @ModelAttribute("verifyForm") IDVerifyFormDTO dto,
+                           BindingResult bindingResult,
+                           RedirectAttributes redirectAttrs) {
+        if (bindingResult.hasErrors()) {
+            return "verify-id";
+        }
+
+        String result = gradeService.verifyIdNumber(dto.getIdNumber());
+        redirectAttrs.addFlashAttribute("verifyResult", result);
+        redirectAttrs.addFlashAttribute("verifiedId",   dto.getIdNumber());
+        redirectAttrs.addFlashAttribute("isValid",      !result.startsWith("Invalid"));
+        redirectAttrs.addFlashAttribute("verifyForm",   new IDVerifyFormDTO());
+        return "redirect:/verify";
+    }
+}
