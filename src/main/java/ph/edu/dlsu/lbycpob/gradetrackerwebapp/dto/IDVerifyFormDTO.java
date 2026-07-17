@@ -1,4 +1,12 @@
 package ph.edu.dlsu.lbycpob.gradetrackerwebapp.dto;
 
+import jakarta.validation.constraints.NotBlank;
+
 public class IDVerifyFormDTO {
+
+    @NotBlank(message = "Please enter an ID number.")
+    private String idNumber;
+
+    public String getIdNumber()          { return idNumber; }
+    public void   setIdNumber(String id) { this.idNumber = id; }
 }
