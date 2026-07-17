@@ -1,4 +1,4 @@
-package ph.edu.dlsu.lbycpob.gradetracker.controller;
+package ph.edu.dlsu.lbycpob.gradetrackerwebapp.controller;
 
 import jakarta.validation.Valid;
 import org.springframework.stereotype.Controller;
