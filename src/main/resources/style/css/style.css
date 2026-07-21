@@ -1,0 +1,82 @@
+:root {
+    --green-900: #06331d;
+    --green-700: #0c6b3d;
+    --green-600: #128449;
+    --gold-500:  #fdb913;
+    --paper:     #f7f7f2;
+    --card:      #ffffff;
+    --ink:       #22282b;
+    --ink-soft:  #5b6560;
+    --line:      #e1e4de;
+    --danger:    #b3261e;
+    --danger-bg: #fbeae9;
+    --ok:        #0c6b3d;
+    --ok-bg:     #e7f4ec;
+    --radius:    10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.5;
+}
+
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    color: var(--green-900);
+    margin-top: 0;
+}
+
+a { color: var(--green-700); }
+
+.topbar {
+    background: linear-gradient(180deg, var(--green-700), var(--green-900));
+    color: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 4px solid var(--gold-500);
+}
+
+.topbar .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: .3px;
+}
+
+.topbar .brand .badge {
+    background: var(--gold-500);
+    color: var(--green-900);
+    font-family: Georgia, serif;
+    font-weight: 700;
+    border-radius: 6px;
+    padding: 2px 8px;
+    font-size: .85rem;
+}
+
+.topbar nav {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+}
+
+.topbar nav a {
+    color: #eaf3ec;
+    text-decoration: none;
+    padding: 10px 12px;
+    border-radius: 8px 8px 0 0;
+    font-size: .92rem;
+    border-bottom: 3px solid transparent;
+}
+
+.topbar nav a:hover { background: rgba(255,255,255,.08); }
+.topbar nav a.active { border-bottom-color: var(--gold-500); color: #fff; }
