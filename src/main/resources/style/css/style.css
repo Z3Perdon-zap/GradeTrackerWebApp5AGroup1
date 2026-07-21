@@ -189,3 +189,74 @@ a { color: var(--green-700); }
 
 .btn-danger { background: transparent; color: var(--danger); border: 1px solid var(--danger); }
 .btn-danger:hover { background: var(--danger-bg); }
+
+.alert {
+    border-radius: var(--radius);
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: .92rem;
+}
+
+.alert-success { background: var(--ok-bg); color: var(--ok); border: 1px solid #bfe2cd; }
+.alert-error   { background: var(--danger-bg); color: var(--danger); border: 1px solid #f0c3bf; }
+
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { color: var(--green-900); font-size: .78rem; text-transform: uppercase; letter-spacing: .5px; }
+tbody tr:hover { background: var(--paper); }
+
+.rank {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px; height: 28px;
+    border-radius: 50%;
+    font-family: Georgia, serif;
+    font-weight: 700;
+    color: #fff;
+    font-size: .85rem;
+}
+
+.rank-S, .rank-A { background: var(--green-700); }
+.rank-B, .rank-C { background: #2f8f57; }
+.rank-D, .rank-E { background: var(--gold-500); color: var(--green-900); }
+.rank-P          { background: #d98b1f; }
+.rank-F          { background: var(--danger); }
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+}
+
+.stat-card {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 16px;
+    background: var(--paper);
+}
+
+.stat-card .label {
+    font-size: .74rem;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+    color: var(--ink-soft);
+    margin-bottom: 6px;
+}
+
+.stat-card .value { font-size: 1.4rem; font-weight: 700; color: var(--green-900); }
+.stat-card .name  { font-size: .88rem; color: var(--ink-soft); margin-top: 2px; }
+
+.site-footer {
+    text-align: center;
+    color: var(--ink-soft);
+    font-size: .82rem;
+    padding: 24px 20px 40px;
+}
+
+.site-footer strong { color: var(--green-900); }
+
+@media (max-width: 640px) {
+    .menu-grid, .form-grid, .stats-grid { grid-template-columns: 1fr; }
+    .topbar { flex-direction: column; align-items: flex-start; padding-bottom: 6px; }
+}
