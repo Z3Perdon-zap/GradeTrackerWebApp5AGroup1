@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Full Report &middot; Grade Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div th:replace="~{fragments :: topbar('report')}"></div>
+
+<div class="shell">
+    <div class="card">
+        <div class="eyebrow">Menu Option 2</div>
+        <h1>Full Grade Report</h1>
+        <p class="subtle">Replaces the console table printed by <code>ReportPrinter.printReport(repo)</code>.</p>
+
+        <table th:if="${hasData}">
+            <thead>
+            <tr>
+                <th>#</th><th>Name</th><th>ID Number</th><th>Raw Grade</th>
+                <th>Numeric Grade</th><th>Rank</th><th>Remarks</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="s, iter : ${students}">
+                <td th:text="${iter.count}">1</td>
+                <td th:text="${s.name}">Name</td>
+                <td th:text="${s.idNumber}">12345678</td>
+                <td th:text="${s.rawGrade}">0.0</td>
+                <td th:text="${s.numericGrade}">0.0</td>
+                <td><span th:text="${s.letterRank}" th:class="'rank rank-' + ${s.letterRank}">S</span></td>
+                <!-- Thymeleaf's SpEL DOES support calling static utility methods via T() -->
+                <td th:text="${T(ph.edu.dlsu.lbycpob.gradetracker.util.GradeCalculator).getRemarks(s.letterRank)}">Excellent</td>
+            </tr>
+            </tbody>
+        </table>
+
+        <p class="subtle" th:unless="${hasData}">
+            No students have been entered yet. Go to
+            <a th:href="@{/students/enter}">Enter Student Data</a> first.
+        </p>
+
+        <div class="actions">
+            <a th:href="@{/}" class="btn btn-ghost">Back to Menu</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
+
+</body>
+</html>

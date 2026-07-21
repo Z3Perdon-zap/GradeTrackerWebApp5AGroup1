@@ -1,10 +1,54 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Grade Tracker Web App</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
+<div th:replace="~{fragments :: topbar('home')}"></div>
+
+<div class="shell">
+    <div class="card">
+        <div class="eyebrow">Main Menu</div>
+        <h1>Welcome to the Grade Tracker</h1>
+        <p class="subtle">
+            This is the web version of the console Grade Tracker App. Each tile below replaces
+            one option from the original <code>displayMenu()</code> loop.
+        </p>
+        <p class="subtle">
+            Students currently stored this session:
+            <strong th:text="${studentCount}">0</strong> / <strong th:text="${maxStudents}">20</strong>
+            <span th:if="${repoFull}" style="color:#b3261e; font-weight:600;"> &mdash; capacity reached</span>
+        </p>
+    </div>
+
+    <div class="menu-grid">
+        <a class="menu-tile" th:href="@{/students/enter}">
+            <div class="key">01</div>
+            <h3>Enter Student Data</h3>
+            <p>Add a student's scores and see them added to the session list.</p>
+        </a>
+        <a class="menu-tile" th:href="@{/report}">
+            <div class="key">02</div>
+            <h3>Full Report</h3>
+            <p>View the grade report table for every student entered.</p>
+        </a>
+        <a class="menu-tile" th:href="@{/stats}">
+            <div class="key">03</div>
+            <h3>Class Statistics</h3>
+            <p>See the highest, lowest, and mean raw grade for the class.</p>
+        </a>
+        <a class="menu-tile" th:href="@{/verify}">
+            <div class="key">04</div>
+            <h3>Verify ID Number</h3>
+            <p>Check whether an 8-digit ID number is a valid student or faculty ID.</p>
+        </a>
+    </div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
 
 </body>
 </html>
