@@ -1,10 +1,64 @@
 <!DOCTYPE html>
-<html lang="en">
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Class Statistics &middot; Grade Tracker</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
 <body>
+
+<div th:replace="~{fragments :: topbar('stats')}"></div>
+
+<div class="shell">
+    <div class="card">
+        <div class="eyebrow">Menu Option 3</div>
+        <h1>Class Statistics</h1>
+        <p class="subtle">Replaces the console output of <code>ReportPrinter.printClassStats(repo)</code>.</p>
+
+        <div th:if="${hasData}">
+            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
+                <div class="stat-card">
+                    <div class="label">Total Students</div>
+                    <div class="value" th:text="${stats.totalStudents}">0</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Class Mean</div>
+                    <div class="value">
+                        <span th:text="${stats.classMean}">0.0</span>
+                        <span th:text="${stats.meanRank}" th:class="'rank rank-' + ${stats.meanRank}" style="margin-left:6px;">S</span>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Highest Grade</div>
+                    <div class="value">
+                        <span th:text="${stats.highestGrade}">0.0</span>
+                        <span th:text="${stats.highestRank}" th:class="'rank rank-' + ${stats.highestRank}" style="margin-left:6px;">S</span>
+                    </div>
+                    <div class="name" th:text="${stats.highestName}">Name</div>
+                </div>
+                <div class="stat-card">
+                    <div class="label">Lowest Grade</div>
+                    <div class="value">
+                        <span th:text="${stats.lowestGrade}">0.0</span>
+                        <span th:text="${stats.lowestRank}" th:class="'rank rank-' + ${stats.lowestRank}" style="margin-left:6px;">F</span>
+                    </div>
+                    <div class="name" th:text="${stats.lowestName}">Name</div>
+                </div>
+            </div>
+        </div>
+
+        <p class="subtle" th:unless="${hasData}">
+            No students have been entered yet. Go to
+            <a th:href="@{/students/enter}">Enter Student Data</a> first.
+        </p>
+
+        <div class="actions">
+            <a th:href="@{/}" class="btn btn-ghost">Back to Menu</a>
+        </div>
+    </div>
+</div>
+
+<div th:replace="~{fragments :: footer}"></div>
 
 </body>
 </html>
