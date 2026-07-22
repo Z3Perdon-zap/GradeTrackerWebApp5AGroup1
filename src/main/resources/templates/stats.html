@@ -1,64 +1,112 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <title>Class Statistics &middot; Grade Tracker</title>
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
-<body>
+<head th:replace="~{fragments/layout :: head('Class Statistics')}"></head>
+<body class="d-flex flex-column min-vh-100 bg-light">
 
-<div th:replace="~{fragments :: topbar('stats')}"></div>
+<nav th:replace="~{fragments/layout :: navbar}"></nav>
 
-<div class="shell">
-    <div class="card">
-        <div class="eyebrow">Menu Option 3</div>
-        <h1>Class Statistics</h1>
-        <p class="subtle">Replaces the console output of <code>ReportPrinter.printClassStats(repo)</code>.</p>
+<main class="container mt-4 flex-grow-1">
 
-        <div th:if="${hasData}">
-            <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">
-                <div class="stat-card">
-                    <div class="label">Total Students</div>
-                    <div class="value" th:text="${stats.totalStudents}">0</div>
-                </div>
-                <div class="stat-card">
-                    <div class="label">Class Mean</div>
-                    <div class="value">
-                        <span th:text="${stats.classMean}">0.0</span>
-                        <span th:text="${stats.meanRank}" th:class="'rank rank-' + ${stats.meanRank}" style="margin-left:6px;">S</span>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2 class="fw-bold text-primary mb-0">Class Statistics Report</h2>
+        <a th:href="@{/}" class="btn btn-outline-secondary btn-sm">Back to Menu</a>
+    </div>
+
+    <!-- No data guard -- mirrors ReportPrinter "No data to process" message -->
+    <div th:unless="${hasData}" class="alert alert-warning">
+        Cannot compute statistics. Please
+        <a th:href="@{/students/enter}">enter student data</a> first.
+    </div>
+
+    <!-- Statistics cards -- replaces ReportPrinter.printClassStats() console output -->
+    <div th:if="${hasData}">
+
+        <!-- Summary row -->
+        <div class="row g-3 mb-4">
+
+            <div class="col-md-4">
+                <div class="card text-bg-primary shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h6 class="card-title text-uppercase small mb-1">Total Students</h6>
+                        <div class="display-4 fw-bold"
+                             th:text="${stats.totalStudents}">0</div>
                     </div>
                 </div>
-                <div class="stat-card">
-                    <div class="label">Highest Grade</div>
-                    <div class="value">
-                        <span th:text="${stats.highestGrade}">0.0</span>
-                        <span th:text="${stats.highestRank}" th:class="'rank rank-' + ${stats.highestRank}" style="margin-left:6px;">S</span>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-bg-success shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h6 class="card-title text-uppercase small mb-1">Highest Raw Grade</h6>
+                        <div class="display-4 fw-bold"
+                             th:text="${#numbers.formatDecimal(stats.highestGrade,1,2)}">0.00</div>
+                        <p class="mb-0 small"
+                           th:text="${stats.highestName}">Name</p>
+                        <span class="badge bg-light text-dark mt-1"
+                              th:text="${stats.highestRank} + '-tier'">S-tier</span>
                     </div>
-                    <div class="name" th:text="${stats.highestName}">Name</div>
                 </div>
-                <div class="stat-card">
-                    <div class="label">Lowest Grade</div>
-                    <div class="value">
-                        <span th:text="${stats.lowestGrade}">0.0</span>
-                        <span th:text="${stats.lowestRank}" th:class="'rank rank-' + ${stats.lowestRank}" style="margin-left:6px;">F</span>
+            </div>
+
+            <div class="col-md-4">
+                <div class="card text-bg-danger shadow-sm h-100">
+                    <div class="card-body text-center">
+                        <h6 class="card-title text-uppercase small mb-1">Lowest Raw Grade</h6>
+                        <div class="display-4 fw-bold"
+                             th:text="${#numbers.formatDecimal(stats.lowestGrade,1,2)}">0.00</div>
+                        <p class="mb-0 small"
+                           th:text="${stats.lowestName}">Name</p>
+                        <span class="badge bg-light text-dark mt-1"
+                              th:text="${stats.lowestRank} + '-tier'">F-tier</span>
                     </div>
-                    <div class="name" th:text="${stats.lowestName}">Name</div>
+                </div>
+            </div>
+
+        </div><!-- /row -->
+
+        <!-- Class mean card -->
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-secondary text-white fw-bold">
+                Class Mean
+            </div>
+            <div class="card-body">
+                <div class="row align-items-center">
+                    <div class="col-auto">
+                        <span class="display-5 fw-bold"
+                              th:text="${#numbers.formatDecimal(stats.classMean,1,2)}">
+                            0.00
+                        </span>
+                    </div>
+                    <div class="col">
+                        <span class="badge fs-5"
+                              th:text="${stats.meanRank} + '-tier'"
+                              th:classappend="${stats.meanRank == 'S'} ? ' bg-success'
+                                           : (${stats.meanRank == 'A'} ? ' bg-primary'
+                                           : (${stats.meanRank == 'B'} ? ' bg-info'
+                                           : (${stats.meanRank == 'F'} ? ' bg-danger'
+                                           : ' bg-warning text-dark')))">
+                            ?-tier
+                        </span>
+                        <p class="text-muted small mt-1 mb-0">
+                            Average raw grade across all
+                            <strong th:text="${stats.totalStudents}">0</strong>
+                            student(s)
+                        </p>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <p class="subtle" th:unless="${hasData}">
-            No students have been entered yet. Go to
-            <a th:href="@{/students/enter}">Enter Student Data</a> first.
-        </p>
-
-        <div class="actions">
-            <a th:href="@{/}" class="btn btn-ghost">Back to Menu</a>
+        <div class="d-flex gap-2">
+            <a th:href="@{/report}" class="btn btn-success">View Full Report</a>
+            <a th:href="@{/students/enter}" class="btn btn-outline-primary">Add More Students</a>
         </div>
-    </div>
-</div>
 
-<div th:replace="~{fragments :: footer}"></div>
+    </div><!-- /th:if hasData -->
 
+</main>
+
+<footer th:replace="~{fragments/layout :: footer}"></footer>
+<script th:src="@{/vendor/bootstrap/5.3.8/js/bootstrap.bundle.min.js}"></script>
 </body>
 </html>
